@@ -13,7 +13,7 @@ COPY ui /usr/src/webshark-ui
 RUN chmod +x /usr/src/vendor-offline-fonts.sh \
  && cd /usr/src/webshark-ui \
  && npm ci \
- && case "${WEBSHARK_UI_MODE}" in kiosk) npm run build:kiosk ;; static) npm run build:static ;; *) npm run build ;; esac \
+ && case "${WEBSHARK_UI_MODE}" in kiosk) npm run build:kiosk ;; static) npm run build:static ;; embedded) npm run build:embedded ;; *) npm run build ;; esac \
  && mkdir -p /usr/src/web \
  && cp -a dist/webshark/. /usr/src/web/ \
  && sed -i 's|href="/"|href="/webshark/"|g' /usr/src/web/index.html \

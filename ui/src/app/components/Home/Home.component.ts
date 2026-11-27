@@ -20,6 +20,9 @@ export class HomeComponent implements OnInit {
   files: any[] = [];
   isKIOSK = !!environment.kiosk;
   isEmbed = false;
+  showToolbar = new URLSearchParams(window.location.search).has('toolbar')
+    ? new URLSearchParams(window.location.search).get('toolbar') !== '0'
+    : !environment.embedded;
   isClientOnly = !!environment.clientOnly;
   isFileOnLink: boolean = false;
   dialogs: any[] = [];

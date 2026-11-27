@@ -1,4 +1,5 @@
 <div class="body-container">
+  @if (showToolbar) {
   <mat-toolbar color="primary" class="toolbar">
     <mat-toolbar-row class="toolbar-row">
 
@@ -148,6 +149,7 @@
             }
           </mat-toolbar-row>
         </mat-toolbar>
+        }
         <mat-drawer-container class="example-container" autosize>
           <mat-drawer #drawer class="example-sidenav" mode="side" [opened]="false">
             @if (!isKIOSK && !isClientOnly) {

@@ -4,21 +4,25 @@
 @if (!loadingCapture && !(dataTree.length > 0) && !(detailsTable.length > 0)) {
   <div>
     <div style="padding: 2rem">
-      @if (isClientOnly) {
+      @if (isClientOnly && !isEmbedded) {
         <h1 class="open-title">Open a capture</h1>
       }
-      @if (isClientOnly) {
+      @if (isClientOnly && !isEmbedded) {
         <p class="open-copy">
           WebShark runs in your browser. Drop a .pcap or .pcapng from your computer — nothing is uploaded.
         </p>
       }
-      <div
-        style="min-width: 200px; margin-bottom: 1rem"
-        [style.height]="isKIOSK || isClientOnly ? '40vh' : '100px'"
-        >
-        <pcap-uploader></pcap-uploader>
-      </div>
-      @if (!isKIOSK && !isClientOnly) {
+      @if (isEmbedded) {
+        <div class="no-data">Waiting for a capture…</div>
+      } @else {
+        <div
+          style="min-width: 200px; margin-bottom: 1rem"
+          [style.height]="isKIOSK || isClientOnly ? '40vh' : '100px'"
+          >
+          <pcap-uploader></pcap-uploader>
+        </div>
+      }
+      @if (!isEmbedded && !isKIOSK && !isClientOnly) {
         <mat-list>
           <h1 mat-subheader>Files</h1>
           @for (note of fileList; track note) {

@@ -113,6 +113,31 @@
                   "with": "src/environments/environment.static.ts"
                 }
               ]
+            },
+            "embedded": {
+              "optimization": false,
+              "sourceMap": false,
+              "namedChunks": false,
+              "extractLicenses": false,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "5500kb",
+                  "maximumError": "20mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "20kb",
+                  "maximumError": "100kb"
+                }
+              ],
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.embedded.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -128,6 +153,9 @@
             },
             "static": {
               "buildTarget": "webshark:build:static"
+            },
+            "embedded": {
+              "buildTarget": "webshark:build:embedded"
             }
           },
           "defaultConfiguration": "production"

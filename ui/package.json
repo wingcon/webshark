@@ -10,6 +10,7 @@
     "build": "ng build --configuration production",
     "build:kiosk": "ng build --configuration kiosk",
     "build:static": "ng build --configuration static",
+    "build:embedded": "ng build --configuration embedded",
     "watch": "ng build --watch --configuration development",
     "test": "ng test --no-watch --browsers=ChromeHeadlessCI"
   },

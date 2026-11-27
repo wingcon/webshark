@@ -1,4 +1,5 @@
 import { Injectable, NgZone, OnDestroy } from '@angular/core';
+import { environment } from '@environments/environment';
 import { WebSharkDataService } from './web-shark-data.service';
 
 @Injectable({
@@ -15,7 +16,12 @@ export class EmbeddedCaptureService implements OnDestroy {
   ) {}
 
   initialize(): void {
-    if (this.initialized || window.parent === window) {
+    if (
+      !environment.embedded ||
+      !environment.clientOnly ||
+      this.initialized ||
+      window.parent === window
+    ) {
       return;
     }
 

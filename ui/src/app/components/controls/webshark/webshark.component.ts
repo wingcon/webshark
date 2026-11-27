@@ -47,6 +47,7 @@ export class WebsharkComponent implements OnInit, AfterViewInit, OnDestroy {
   liveFollowing = false;
   loadingCapture = false;
   isClientOnly = !!environment.clientOnly;
+  isEmbedded = !!environment.embedded;
   private watchSub?: Subscription;
   private watchingCapture = '';
   private initSeq = 0;
