@@ -6,7 +6,8 @@ export const environment = {
   production: false,
   apiUrl: '/webshark/',
   kiosk: false,
-  clientOnly: false
+  clientOnly: false,
+  embedded: false
 };
 
 /*

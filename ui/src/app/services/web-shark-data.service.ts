@@ -130,6 +130,14 @@ export class WebSharkDataService {
   }
 
   public closeCapture() {
+    if (environment.embedded && window.parent !== window) {
+      window.parent.postMessage(
+        { type: 'webshark:close-requested' },
+        window.location.origin
+      );
+      return;
+    }
+
     StaticData.captureFile = '';
     StaticData.filter = '';
     StaticData.frame = undefined;

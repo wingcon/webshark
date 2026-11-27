@@ -3,6 +3,7 @@ import { WebSharkDataService } from '@app/services/web-shark-data.service';
 import { ModalResizableService } from '../modal-resizable/modal-resizable.service';
 import { AlertService } from '../alert/alert.service';
 import { tapInfoLists } from '@app/helper/wireshark-views';
+import { environment } from '@environments/environment';
 
 @Component({
     selector: 'app-menu-stat',
@@ -18,6 +19,7 @@ export class MenuStatComponent implements OnInit {
   hasCapture = false;
   hasFilter = false;
   exporting = false;
+  isEmbedded = !!environment.embedded;
   @Input() liveFollowing = false;
   @ViewChild('fileOpen') fileOpen?: ElementRef<HTMLInputElement>;
 
@@ -63,10 +65,16 @@ export class MenuStatComponent implements OnInit {
   }
 
   openLocalCapture() {
+    if (this.isEmbedded) {
+      return;
+    }
     setTimeout(() => this.fileOpen?.nativeElement?.click(), 0);
   }
 
   onLocalFilePicked(event: Event) {
+    if (this.isEmbedded) {
+      return;
+    }
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
     input.value = '';

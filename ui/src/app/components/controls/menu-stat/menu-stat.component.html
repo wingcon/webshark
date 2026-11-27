@@ -1,3 +1,4 @@
+@if (!isEmbedded) {
 <input
   #fileOpen
   type="file"
@@ -5,6 +6,7 @@
   accept=".pcapng,.pcap,.cap,application/vnd.tcpdump.pcap"
   (change)="onLocalFilePicked($event)"
   />
+}
 
 @if (hasCapture) {
   <div class="menu-stat">
@@ -23,10 +25,12 @@
 }
 
 <mat-menu #fileMenu="matMenu">
+  @if (!isEmbedded) {
   <button mat-menu-item (click)="openLocalCapture()">
     <mat-icon>folder_open</mat-icon>
     <span>Open Capture…</span>
   </button>
+  }
   <button mat-menu-item (click)="closeCapture()">
     <mat-icon>close</mat-icon>
     <span>Close Capture</span>

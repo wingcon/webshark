@@ -1,7 +1,7 @@
 # UI build (Wiregasm WASM assets come from @goodtools/wiregasm)
 ARG WEBSHARK_UI_MODE=full
 
-FROM node:20-bookworm AS ui
+FROM node:24-bookworm AS ui
 ARG WEBSHARK_UI_MODE
 
 RUN apt-get update && apt-get install -y --no-install-recommends git \
@@ -13,13 +13,13 @@ COPY ui /usr/src/webshark-ui
 RUN chmod +x /usr/src/vendor-offline-fonts.sh \
  && cd /usr/src/webshark-ui \
  && npm ci \
- && if [ "${WEBSHARK_UI_MODE}" = "kiosk" ]; then npm run build:kiosk; else npm run build; fi \
+ && case "${WEBSHARK_UI_MODE}" in kiosk) npm run build:kiosk ;; static) npm run build:static ;; embedded) npm run build:embedded ;; *) npm run build ;; esac \
  && mkdir -p /usr/src/web \
  && cp -a dist/webshark/. /usr/src/web/ \
  && sed -i 's|href="/"|href="/webshark/"|g' /usr/src/web/index.html \
  && /usr/src/vendor-offline-fonts.sh /usr/src/web
 
-FROM node:20-bookworm-slim
+FROM node:24-bookworm-slim
 
 RUN mkdir -p /captures \
     && chown -R node: /captures
