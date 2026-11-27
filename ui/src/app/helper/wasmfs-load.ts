@@ -136,10 +136,5 @@ export async function ingestCapture(
   const bytes = source.data instanceof Uint8Array
     ? source.data
     : new Uint8Array(source.data || []);
-  await writeOpfsCapture(fileName, bytes);
-  const mounted = mountOpfsIfPossible(lib);
-  if (mounted) {
-    return { path: `${mounted}/${fileName}`, via: 'wasmfs-opfs' };
-  }
   return { path: uploadViaMalloc(lib, fileName, bytes), via: 'malloc' };
 }
