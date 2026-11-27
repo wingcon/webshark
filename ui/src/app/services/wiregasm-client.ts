@@ -1,4 +1,4 @@
-import { Inject, Injectable, InjectionToken, Optional } from '@angular/core';
+import { Inject, Injectable, InjectionToken, Optional, OnDestroy } from '@angular/core';
 import {
   completeToSharkd,
   followToSharkd,
@@ -27,7 +27,7 @@ function workerUrl(): string {
 @Injectable({
   providedIn: 'root'
 })
-export class WiregasmClient {
+export class WiregasmClient implements OnDestroy {
   private worker?: Worker;
   private seq = 0;
   private pending = new Map<number, { resolve: (v: any) => void; reject: (e: any) => void }>();
@@ -70,6 +70,9 @@ export class WiregasmClient {
       return Promise.reject({ err: 1, errstr: 'Wiregasm worker is unavailable' });
     }
     const run = () => {
+      if (!this.worker) {
+        return Promise.reject({ err: 1, errstr: 'Wiregasm worker is unavailable' });
+      }
       const id = ++this.seq;
       return new Promise((resolve, reject) => {
         this.pending.set(id, { resolve, reject });
@@ -139,5 +142,16 @@ export class WiregasmClient {
       daddr: stream?.daddr || '',
       dport: Number(stream?.dport) || 0
     });
+  }
+
+  ngOnDestroy(): void {
+    this.worker?.terminate();
+    this.worker = undefined;
+
+    this.pending.forEach((w) => w.reject({
+      err: 1,
+      errstr: 'Wiregasm worker terminated'
+    }));
+    this.pending.clear();
   }
 }

@@ -7,7 +7,7 @@ import { WebSharkDataService } from './web-shark-data.service';
 })
 export class EmbeddedCaptureService implements OnDestroy {
   private initialized = false;
-  private loading = false;
+  private captureAccepted = false;
   private readonly allowedOrigin = window.location.origin;
 
   constructor(
@@ -48,6 +48,17 @@ export class EmbeddedCaptureService implements OnDestroy {
       return;
     }
 
+    if (this.captureAccepted) {
+      window.parent.postMessage(
+        {
+          type: 'webshark:error',
+          message: 'A capture has already been accepted. Create a new iframe.'
+        },
+        this.allowedOrigin
+      );
+      return;
+    }
+
     const { filename, data } = event.data;
 
     if (
@@ -56,20 +67,19 @@ export class EmbeddedCaptureService implements OnDestroy {
       filename.includes('/') ||
       filename.includes('\\') ||
       !(data instanceof ArrayBuffer) ||
-      data.byteLength === 0 ||
-      this.loading
+      data.byteLength === 0
     ) {
       return;
     }
 
-    this.loading = true;
-
-    const file = new File([data], filename, {
-      type: 'application/octet-stream'
-    });
+    this.captureAccepted = true;
 
     this.zone.run(async () => {
       try {
+        const file = new File([data], filename, {
+          type: 'application/octet-stream'
+        });
+
         await this.webSharkDataService.openLocalCapture(file);
 
         window.parent.postMessage(
@@ -87,8 +97,6 @@ export class EmbeddedCaptureService implements OnDestroy {
           },
           this.allowedOrigin
         );
-      } finally {
-        this.loading = false;
       }
     });
   };
