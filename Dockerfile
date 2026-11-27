@@ -1,7 +1,7 @@
 # UI build (Wiregasm WASM assets come from @goodtools/wiregasm)
 ARG WEBSHARK_UI_MODE=full
 
-FROM node:20-bookworm AS ui
+FROM node:24-bookworm AS ui
 ARG WEBSHARK_UI_MODE
 
 RUN apt-get update && apt-get install -y --no-install-recommends git \
@@ -19,7 +19,7 @@ RUN chmod +x /usr/src/vendor-offline-fonts.sh \
  && sed -i 's|href="/"|href="/webshark/"|g' /usr/src/web/index.html \
  && /usr/src/vendor-offline-fonts.sh /usr/src/web
 
-FROM node:20-bookworm-slim
+FROM node:24-bookworm-slim
 
 RUN mkdir -p /captures \
     && chown -R node: /captures
