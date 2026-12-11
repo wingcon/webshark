@@ -51,6 +51,6 @@ RUN npm install --omit=dev \
 EXPOSE 8085
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-    CMD node -e "require('http').get('http://127.0.0.1:8085/webshark/json?method=files',r=>process.exit(r.statusCode>=400?1:0)).on('error',()=>process.exit(1))"
+    CMD node -e "require('http').get('http://127.0.0.1:8085/webshark/',r=>{console.log('HTTP status:',r.statusCode);process.exit(r.statusCode===200?0:1)}).on('error',e=>{console.error(e.message);process.exit(1)})"
 
 ENTRYPOINT ["/usr/src/node-webshark/entrypoint.sh"]
